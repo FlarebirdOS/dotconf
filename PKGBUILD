@@ -1,0 +1,37 @@
+pkgname=dotconf
+pkgver=1.4.1
+pkgrel=1
+pkgdesc='A C library for parsing configuration files'
+arch=('x86_64')
+url="https://github.com/williamh/dotconf"
+license=(
+    'LGPL-2.1-only'
+    'Apache-1.1'
+)
+depends=('glibc')
+source=(https://github.com/williamh/dotconf/archive/v${pkgver}/${pkgname}-${pkgver}.tar.gz)
+sha256sums=(5922c46cacf99b2ecc4853d28a2bda4a489292e73276e604bd9cba29dfca892d)
+
+prepare() {
+    cd ${pkgname}-${pkgver}
+
+    autoreconf -i
+}
+
+build() {
+    cd ${pkgname}-${pkgver}
+
+    local configure_args=(
+        ${configure_options}
+    )
+
+    ./configure "${configure_args[@]}"
+
+    make
+}
+
+package() {
+    cd ${pkgname}-${pkgver}
+
+    make DESTDIR=${pkgdir} install
+}
